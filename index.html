@@ -7,11 +7,8 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="escena">
+  <main class="escena" id="escena" tabindex="0" aria-label="Toca la pantalla para continuar">
     <img class="foto" id="foto" alt="" hidden>
-    <button type="button" class="boton-audio" id="boton" aria-label="Reproducir audio">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-    </button>
   </main>
 
   <audio id="audio" preload="auto">
@@ -25,8 +22,8 @@
       { imagen: 'IMG/sancocho.jpeg', alt: 'Sancocho', audio: 'AUDIO/03.mp4' }
     ];
 
+    const escena = document.getElementById('escena');
     const foto = document.getElementById('foto');
-    const boton = document.getElementById('boton');
     const audio = document.getElementById('audio');
     const fuente = document.getElementById('fuente');
     let paso = -1;
@@ -42,13 +39,21 @@
       audio.play().catch(() => {});
     }
 
-    boton.addEventListener('click', () => {
+    function avanzar() {
       if (paso < secuencia.length - 1) {
         mostrarPaso(paso + 1);
       } else {
-        // En la última imagen, el botón vuelve a reproducir el audio
+        // En la última imagen, tocar la pantalla vuelve a reproducir el audio
         try { audio.currentTime = 0; } catch (e) {}
         audio.play().catch(() => {});
+      }
+    }
+
+    escena.addEventListener('click', avanzar);
+    escena.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        avanzar();
       }
     });
   </script>
