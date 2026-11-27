@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ajiaco y Sancocho</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="escena">
+    <img class="foto" id="foto" alt="" hidden>
+    <button type="button" class="boton-audio" id="boton" aria-label="Reproducir audio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+  </main>
+
+  <audio id="audio" preload="auto"></audio>
+
+  <script>
+    // Orden de imágenes y audios de esta página
+    const secuencia = [
+      { imagen: '../IMG/Ajiaco.jpeg', alt: 'Ajiaco', audio: '../AUDIO/02.mp4' },
+      { imagen: '../IMG/Sancocho.jpeg', alt: 'Sancocho', audio: '../AUDIO/03.mp4' }
+    ];
+
+    const foto = document.getElementById('foto');
+    const boton = document.getElementById('boton');
+    const audio = document.getElementById('audio');
+    let paso = -1;
+
+    function mostrarPaso(indice) {
+      paso = indice;
+      const item = secuencia[paso];
+      foto.src = item.imagen;
+      foto.alt = item.alt;
+      foto.hidden = false;
+      audio.src = item.audio;
+      audio.play().catch(() => {});
+    }
+
+    boton.addEventListener('click', () => {
+      if (paso < secuencia.length - 1) {
+        mostrarPaso(paso + 1);
+      } else {
+        // En la última imagen, el botón vuelve a reproducir el audio
+        audio.currentTime = 0;
+        audio.play().catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>
