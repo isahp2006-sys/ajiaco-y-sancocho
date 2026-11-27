@@ -14,7 +14,9 @@
     </button>
   </main>
 
-  <audio id="audio" preload="auto"></audio>
+  <audio id="audio" preload="auto">
+    <source id="fuente" type="audio/mp4">
+  </audio>
 
   <script>
     // Orden de imágenes y audios de esta página (rutas dentro de esta carpeta)
@@ -26,6 +28,7 @@
     const foto = document.getElementById('foto');
     const boton = document.getElementById('boton');
     const audio = document.getElementById('audio');
+    const fuente = document.getElementById('fuente');
     let paso = -1;
 
     function mostrarPaso(indice) {
@@ -34,7 +37,8 @@
       foto.src = item.imagen;
       foto.alt = item.alt;
       foto.hidden = false;
-      audio.src = item.audio;
+      fuente.src = item.audio;
+      audio.load();
       audio.play().catch(() => {});
     }
 
@@ -43,7 +47,7 @@
         mostrarPaso(paso + 1);
       } else {
         // En la última imagen, el botón vuelve a reproducir el audio
-        audio.currentTime = 0;
+        try { audio.currentTime = 0; } catch (e) {}
         audio.play().catch(() => {});
       }
     });
